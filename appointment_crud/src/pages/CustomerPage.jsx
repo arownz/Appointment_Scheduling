@@ -66,9 +66,6 @@ const CustomerPage = () => {
             });
             setErrors({});
 
-            setTimeout(() => {
-                navigate('/admin');
-            }, 2000);
         } catch {
             setErrors({ submit: 'Failed to create appointment. Please try again.' });
         }
