@@ -1,0 +1,244 @@
+/* Customer Page Styles */
+.customer-page {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #C5CAE9;
+  min-height: 100vh;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #5C6BC0;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #1A237E;
+  font-size: 2rem;
+}
+
+.btn-admin {
+  background-color: #5C6BC0;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.btn-admin:hover {
+  background-color: #3F51B5;
+}
+
+/* Form Container */
+.appointment-form-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.form-card,
+.info-card {
+  background: white;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.form-card h2 {
+  margin-top: 0;
+  color: #1A237E;
+  margin-bottom: 25px;
+}
+
+/* Success and Error Messages */
+.success-message {
+  background-color: #D4EDDA;
+  color: #155724;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  border-left: 4px solid #28A745;
+}
+
+.error-message-box {
+  background-color: #F8D7DA;
+  color: #721C24;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  border-left: 4px solid #F44336;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: #424242;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #5C6BC0;
+}
+
+.form-group input.error {
+  border-color: #F44336;
+}
+
+.error-text {
+  color: #F44336;
+  font-size: 0.875rem;
+  display: block;
+  margin-top: 5px;
+}
+
+.field-hint {
+  display: block;
+  color: #757575;
+  font-size: 0.875rem;
+  margin-top: 5px;
+}
+
+/* Submit Button */
+.btn-submit {
+  width: 100%;
+  padding: 15px;
+  background-color: #5C6BC0;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+  background-color: #3F51B5;
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+/* Info Card */
+.info-card {
+  background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+  color: white;
+}
+
+.info-card h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  border-bottom: 2px solid #FFD600;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* CRUD List */
+.crud-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.crud-item {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 15px;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.crud-item strong {
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.crud-item.create strong {
+  color: #FFD600;
+}
+
+.crud-item.read strong {
+  color: #64B5F6;
+}
+
+.crud-item.update strong {
+  color: #FFA726;
+}
+
+.crud-item.delete strong {
+  color: #EF5350;
+}
+
+/* Requirements Section */
+.requirements {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 4px;
+  backdrop-filter: blur(10px);
+}
+
+.requirements h4 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.requirements ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.requirements li {
+  padding: 8px 0;
+  font-size: 0.95rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .appointment-form-container {
+    grid-template-columns: 1fr;
+  }
+
+  .info-card {
+    order: -1;
+  }
+
+  .crud-list {
+    grid-template-columns: 1fr;
+  }
+}
