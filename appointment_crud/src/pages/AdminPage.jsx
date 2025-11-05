@@ -11,15 +11,58 @@ const AdminPage = () => {
     const [showViewModal, setShowViewModal] = useState(false);
     const [showEditModal, setShowEditModal] = useState(false);
     const [deleteConfirm, setDeleteConfirm] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [selectedIds, setSelectedIds] = useState([]);
 
-    // Load appointments on component mount
     useEffect(() => {
         loadAppointments();
     }, []);
 
-    const loadAppointments = () => {
-        const data = getAllAppointments();
+    const loadAppointments = async () => {
+        setLoading(true);
+        const data = await getAllAppointments();
         setAppointments(data);
+        setLoading(false);
+        setSelectedIds([]);
+    };
+
+    const handleCheckboxToggle = (id) => {
+        setSelectedIds(prev => {
+            if (prev.includes(id)) {
+                return prev.filter(selectedId => selectedId !== id);
+            } else {
+                return [...prev, id];
+            }
+        });
+    };
+
+    // Handle select all checkbox
+    const handleSelectAll = (e) => {
+        if (e.target.checked) {
+            setSelectedIds(appointments.map(apt => apt.id));
+        } else {
+            setSelectedIds([]);
+        }
+    };
+
+    // Bulk delete selected appointments
+    const handleBulkDelete = async () => {
+        if (window.confirm(`Are you sure you want to delete ${selectedIds.length} appointment(s)?`)) {
+            for (const id of selectedIds) {
+                await deleteAppointment(id);
+            }
+            loadAppointments();
+        }
+    };
+
+    // Bulk update status
+    const handleBulkStatusUpdate = async (status) => {
+        if (window.confirm(`Update ${selectedIds.length} appointment(s) to ${status}?`)) {
+            for (const id of selectedIds) {
+                await updateAppointment(id, { status });
+            }
+            loadAppointments();
+        }
     };
 
     const handleView = (appointment) => {
@@ -36,9 +79,9 @@ const AdminPage = () => {
         setDeleteConfirm(id);
     };
 
-    const confirmDelete = () => {
+    const confirmDelete = async () => {
         if (deleteConfirm) {
-            deleteAppointment(deleteConfirm);
+            await deleteAppointment(deleteConfirm);
             loadAppointments();
             setDeleteConfirm(null);
         }
@@ -48,8 +91,8 @@ const AdminPage = () => {
         setDeleteConfirm(null);
     };
 
-    const handleSaveEdit = (formData) => {
-        updateAppointment(selectedAppointment.id, formData);
+    const handleSaveEdit = async (formData) => {
+        await updateAppointment(selectedAppointment.id, formData);
         loadAppointments();
         setShowEditModal(false);
         setSelectedAppointment(null);
@@ -75,8 +118,47 @@ const AdminPage = () => {
                 </Link>
             </div>
 
+            {/* Bulk Actions Bar */}
+            {selectedIds.length > 0 && (
+                <div className="bulk-actions-bar">
+                    <span className="bulk-actions-label">
+                        {selectedIds.length} selected
+                    </span>
+                    <div className="bulk-actions-buttons">
+                        <button
+                            className="btn-bulk btn-bulk-pending"
+                            onClick={() => handleBulkStatusUpdate('pending')}
+                        >
+                            Mark as Pending
+                        </button>
+                        <button
+                            className="btn-bulk btn-bulk-completed"
+                            onClick={() => handleBulkStatusUpdate('completed')}
+                        >
+                            Mark as Completed
+                        </button>
+                        <button
+                            className="btn-bulk btn-bulk-cancelled"
+                            onClick={() => handleBulkStatusUpdate('cancelled')}
+                        >
+                            Mark as Cancelled
+                        </button>
+                        <button
+                            className="btn-bulk btn-bulk-delete"
+                            onClick={handleBulkDelete}
+                        >
+                            Delete Selected
+                        </button>
+                    </div>
+                </div>
+            )}
+
             <div className="appointments-table-container">
-                {appointments.length === 0 ? (
+                {loading ? (
+                    <div className="no-appointments">
+                        <p>Loading appointments...</p>
+                    </div>
+                ) : appointments.length === 0 ? (
                     <div className="no-appointments">
                         <p>No appointments yet. Visit the customer page to create one.</p>
                     </div>
@@ -85,7 +167,12 @@ const AdminPage = () => {
                         <thead>
                             <tr>
                                 <th>
-                                    <input type="checkbox" disabled />
+                                            <input
+                                                type="checkbox"
+                                                onChange={handleSelectAll}
+                                                checked={selectedIds.length === appointments.length && appointments.length > 0}
+                                                title="Select All"
+                                            />
                                 </th>
                                 <th>Name</th>
                                 <th>Contact Number</th>
@@ -96,9 +183,13 @@ const AdminPage = () => {
                         </thead>
                         <tbody>
                             {appointments.map((appointment) => (
-                                <tr key={appointment.id}>
+                                <tr key={appointment.id} className={selectedIds.includes(appointment.id) ? 'selected-row' : ''}>
                                     <td>
-                                        <input type="checkbox" />
+                                        <input
+                                            type="checkbox"
+                                            checked={selectedIds.includes(appointment.id)}
+                                            onChange={() => handleCheckboxToggle(appointment.id)}
+                                        />
                                     </td>
                                     <td>{appointment.name}</td>
                                     <td>{appointment.contactNumber}</td>
@@ -110,19 +201,20 @@ const AdminPage = () => {
                                     </td>
                                     <td className="action-buttons">
                                         <button
-                                            className="btn-action btn-view"
-                                            onClick={() => handleView(appointment)}
-                                            title="View"
-                                        >
-                                            View
-                                        </button>
-                                        <button
                                             className="btn-action btn-edit"
                                             onClick={() => handleEdit(appointment)}
                                             title="Edit"
                                         >
                                             Edit
                                         </button>
+                                        <button
+                                            className="btn-action btn-view"
+                                            onClick={() => handleView(appointment)}
+                                            title="View"
+                                        >
+                                            View
+                                        </button>
+
                                         <button
                                             className="btn-action btn-delete"
                                             onClick={() => handleDelete(appointment.id)}

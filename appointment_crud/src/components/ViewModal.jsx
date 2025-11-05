@@ -42,9 +42,6 @@ const ViewModal = ({ appointment, onClose }) => {
                         </p>
                     </div>
                 </div>
-                <div className="modal-footer">
-                    <button className="btn btn-secondary" onClick={onClose}>Close</button>
-                </div>
             </div>
         </div>
     );

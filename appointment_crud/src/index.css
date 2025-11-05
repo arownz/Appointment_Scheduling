@@ -23,6 +23,12 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background-color: #C5CAE9;
+}
+
+#root {
+  min-height: 100vh;
+  background-color: #C5CAE9;
 }
 
 a {

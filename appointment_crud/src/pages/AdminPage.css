@@ -1,10 +1,9 @@
-/* Admin Page Styles */
 .admin-page {
   padding: 20px;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  background-color: #E8EAF6;
   min-height: 100vh;
+  width: 100%;
 }
 
 .page-header {
@@ -13,13 +12,17 @@
   align-items: center;
   margin-bottom: 30px;
   padding-bottom: 20px;
-  border-bottom: 2px solid #5C6BC0;
+  border-bottom: 2px solid #5c6bc0;
 }
 
 .page-header h1 {
   margin: 0;
   color: #1A237E;
   font-size: 2rem;
+  background-color: #FFD600;
+  padding: 10px 20px;
+  border-radius: 4px;
+  display: inline-block;
 }
 
 .btn-customer {
@@ -28,12 +31,71 @@
   padding: 10px 20px;
   text-decoration: none;
   border-radius: 4px;
-  transition: background-color 0.3s;
 }
 
-.btn-customer:hover {
-  background-color: #3F51B5;
+
+.bulk-actions-bar {
+  background: #fff;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
 }
+
+.bulk-actions-label {
+  font-weight: 600;
+  color: #1A237E;
+  font-size: 1rem;
+}
+
+.bulk-actions-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-bulk {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+}
+
+.btn-bulk-pending {
+  background-color: #FFF3CD;
+  color: #856404;
+}
+
+
+
+.btn-bulk-completed {
+  background-color: #D4EDDA;
+  color: #155724;
+}
+
+
+
+.btn-bulk-cancelled {
+  background-color: #F8D7DA;
+  color: #721C24;
+}
+
+
+
+.btn-bulk-delete {
+  background-color: #F44336;
+  color: white;
+}
+
+
 
 /* Table Styles */
 .appointments-table-container {
@@ -47,10 +109,11 @@
 .appointments-table {
   width: 100%;
   border-collapse: collapse;
+  border: 1px solid #000;
 }
 
 .appointments-table thead {
-  background-color: #5C6BC0;
+  background-color: #5c6bc0;
   color: white;
 }
 
@@ -58,19 +121,42 @@
   padding: 15px;
   text-align: left;
   font-weight: 600;
+  border-right: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+
+.appointments-table th:last-child {
+  border-right: none;
 }
 
 .appointments-table tbody tr {
-  border-bottom: 1px solid #e0e0e0;
   transition: background-color 0.2s;
 }
 
 .appointments-table tbody tr:hover {
-  background-color: #f5f5f5;
+  background-color: #a3b1ff;
+}
+
+.appointments-table tbody tr.selected-row {
+  background-color: #E3F2FD;
+}
+
+.appointments-table tbody tr.selected-row:hover {
+  background-color: #BBDEFB;
 }
 
 .appointments-table td {
   padding: 15px;
+  border-right: 1px solid #000;
+  border-bottom: none;
+}
+
+.appointments-table td:last-child {
+  border-right: none;
+}
+
+.appointments-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .appointments-table th:first-child,
@@ -79,7 +165,13 @@
   text-align: center;
 }
 
-/* Status Badge */
+.appointments-table th:first-child input[type="checkbox"],
+.appointments-table td:first-child input[type="checkbox"] {
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+}
+
 .status-badge {
   display: inline-block;
   padding: 5px 15px;
@@ -90,18 +182,18 @@
 }
 
 .status-badge.pending {
-  background-color: #FFF3CD;
+  background-color: #fff3cd;
   color: #856404;
 }
 
 .status-badge.completed {
-  background-color: #D4EDDA;
+  background-color: #d4edda;
   color: #155724;
 }
 
 .status-badge.cancelled {
-  background-color: #F8D7DA;
-  color: #721C24;
+  background-color: #f8d7da;
+  color: #721c24;
 }
 
 /* Action Buttons */
@@ -117,36 +209,24 @@
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.875rem;
-  transition: all 0.3s;
   white-space: nowrap;
 }
 
 .btn-view {
-  background-color: #2196F3;
+  background-color: #2196f3;
   color: white;
-}
-
-.btn-view:hover {
-  background-color: #1976D2;
 }
 
 .btn-edit {
-  background-color: #FFC107;
+  background-color: #ffc107;
   color: #000;
 }
 
-.btn-edit:hover {
-  background-color: #FFA000;
-}
-
 .btn-delete {
-  background-color: #F44336;
+  background-color: #f44336;
   color: white;
 }
 
-.btn-delete:hover {
-  background-color: #D32F2F;
-}
 
 /* No Appointments */
 .no-appointments {
@@ -159,7 +239,6 @@
   font-size: 1.1rem;
 }
 
-/* CRUD Reference */
 .crud-reference {
   background: white;
   border-radius: 8px;
@@ -169,8 +248,8 @@
 
 .crud-reference h3 {
   margin-top: 0;
-  color: #1A237E;
-  border-bottom: 2px solid #FFD600;
+  color: #1a237e;
+  border-bottom: 2px solid #ffd600;
   padding-bottom: 10px;
 }
 
@@ -185,11 +264,10 @@
 }
 
 .crud-reference li strong {
-  color: #F44336;
+  color: #f44336;
   font-size: 1.2rem;
 }
 
-/* Confirm Dialog */
 .confirm-dialog {
   max-width: 400px;
 }
@@ -209,11 +287,6 @@
   cursor: pointer;
 }
 
-.btn-danger:hover {
-  background-color: #d32f2f;
-}
-
-/* Responsive Design */
 @media (max-width: 768px) {
   .page-header {
     flex-direction: column;

@@ -16,12 +16,22 @@ const CustomerPage = () => {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
 
-        // Clear error for this field when user starts typing
+        if (name === 'contactNumber') {
+            const digitsOnly = value.replace(/\D/g, '');
+            if (digitsOnly.length <= 15) {
+                setFormData(prev => ({
+                    ...prev,
+                    [name]: digitsOnly
+                }));
+            }
+        } else {
+            setFormData(prev => ({
+                ...prev,
+                [name]: value
+            }));
+        }
+
         if (errors[name]) {
             setErrors(prev => ({
                 ...prev,
@@ -29,13 +39,12 @@ const CustomerPage = () => {
             }));
         }
 
-        // Clear success message when user starts editing
         if (successMessage) {
             setSuccessMessage('');
         }
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         // Validate form
@@ -46,12 +55,10 @@ const CustomerPage = () => {
             return;
         }
 
-        // Create appointment
         try {
-            createAppointment(formData);
+            await createAppointment(formData);
             setSuccessMessage('Appointment booked successfully!');
 
-            // Reset form
             setFormData({
                 name: '',
                 contactNumber: '',
@@ -59,7 +66,6 @@ const CustomerPage = () => {
             });
             setErrors({});
 
-            // Navigate to admin page after 2 seconds
             setTimeout(() => {
                 navigate('/admin');
             }, 2000);
@@ -83,7 +89,7 @@ const CustomerPage = () => {
 
                     {successMessage && (
                         <div className="success-message">
-                            ✓ {successMessage}
+                            {successMessage}
                         </div>
                     )}
 
@@ -95,7 +101,7 @@ const CustomerPage = () => {
 
                     <form onSubmit={handleSubmit}>
                         <div className="form-group">
-                            <label htmlFor="name">Name *</label>
+                            <label htmlFor="name">Name</label>
                             <input
                                 type="text"
                                 id="name"
@@ -109,22 +115,24 @@ const CustomerPage = () => {
                         </div>
 
                         <div className="form-group">
-                            <label htmlFor="contactNumber">Contact Number *</label>
+                            <label htmlFor="contactNumber">Contact Number</label>
                             <input
-                                type="text"
+                                type="tel"
                                 id="contactNumber"
                                 name="contactNumber"
                                 placeholder="Enter your contact number"
                                 value={formData.contactNumber}
                                 onChange={handleChange}
                                 className={errors.contactNumber ? 'error' : ''}
+                                inputMode="numeric"
+                                pattern="[0-9]*"
                             />
                             {errors.contactNumber && <span className="error-text">{errors.contactNumber}</span>}
                             <small className="field-hint">Please enter 8-15 digits</small>
                         </div>
 
                         <div className="form-group">
-                            <label htmlFor="bookingDateTime">Booking Date and Time *</label>
+                            <label htmlFor="bookingDateTime">Booking Date and Time</label>
                             <input
                                 type="datetime-local"
                                 id="bookingDateTime"

@@ -13,10 +13,21 @@ const EditModal = ({ appointment, onClose, onSave }) => {
 
     useEffect(() => {
         if (appointment) {
+            let formattedDateTime = '';
+            if (appointment.bookingDateTime) {
+                const date = new Date(appointment.bookingDateTime);
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                const hours = String(date.getHours()).padStart(2, '0');
+                const minutes = String(date.getMinutes()).padStart(2, '0');
+                formattedDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+            }
+
             setFormData({
                 name: appointment.name || '',
                 contactNumber: appointment.contactNumber || '',
-                bookingDateTime: appointment.bookingDateTime || '',
+                bookingDateTime: formattedDateTime,
                 status: appointment.status || 'pending'
             });
         }
@@ -24,11 +35,22 @@ const EditModal = ({ appointment, onClose, onSave }) => {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
-        // Clear error for this field when user starts typing
+
+        if (name === 'contactNumber') {
+            const digitsOnly = value.replace(/\D/g, '');
+            if (digitsOnly.length <= 15) {
+                setFormData(prev => ({
+                    ...prev,
+                    [name]: digitsOnly
+                }));
+            }
+        } else {
+            setFormData(prev => ({
+                ...prev,
+                [name]: value
+            }));
+        }
+
         if (errors[name]) {
             setErrors(prev => ({
                 ...prev,
@@ -62,7 +84,7 @@ const EditModal = ({ appointment, onClose, onSave }) => {
                 <form onSubmit={handleSubmit}>
                     <div className="modal-body">
                         <div className="form-group">
-                            <label htmlFor="name">Name *</label>
+                            <label htmlFor="name">Name</label>
                             <input
                                 type="text"
                                 id="name"
@@ -75,20 +97,22 @@ const EditModal = ({ appointment, onClose, onSave }) => {
                         </div>
 
                         <div className="form-group">
-                            <label htmlFor="contactNumber">Contact Number *</label>
+                            <label htmlFor="contactNumber">Contact Number</label>
                             <input
-                                type="text"
+                                type="tel"
                                 id="contactNumber"
                                 name="contactNumber"
                                 value={formData.contactNumber}
                                 onChange={handleChange}
                                 className={errors.contactNumber ? 'error' : ''}
+                                inputMode="numeric"
+                                pattern="[0-9]*"
                             />
                             {errors.contactNumber && <span className="error-message">{errors.contactNumber}</span>}
                         </div>
 
                         <div className="form-group">
-                            <label htmlFor="bookingDateTime">Booking Date and Time *</label>
+                            <label htmlFor="bookingDateTime">Booking Date and Time</label>
                             <input
                                 type="datetime-local"
                                 id="bookingDateTime"
@@ -102,7 +126,7 @@ const EditModal = ({ appointment, onClose, onSave }) => {
                         </div>
 
                         <div className="form-group">
-                            <label htmlFor="status">Status *</label>
+                            <label htmlFor="status">Status</label>
                             <select
                                 id="status"
                                 name="status"

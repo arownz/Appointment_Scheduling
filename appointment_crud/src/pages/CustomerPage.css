@@ -1,10 +1,10 @@
 /* Customer Page Styles */
 .customer-page {
   padding: 20px;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  background-color: #C5CAE9;
   min-height: 100vh;
+  width: 100%;
 }
 
 .page-header {
@@ -13,37 +13,44 @@
   align-items: center;
   margin-bottom: 30px;
   padding-bottom: 20px;
-  border-bottom: 2px solid #5C6BC0;
+  border-bottom: 2px solid #5c6bc0;
 }
 
 .page-header h1 {
   margin: 0;
-  color: #1A237E;
+  color: #1a237e;
   font-size: 2rem;
+  background-color: #ffd600;
+  padding: 10px 20px;
+  border-radius: 4px;
+  display: inline-block;
 }
 
 .btn-admin {
-  background-color: #5C6BC0;
+  background-color: #5c6bc0;
   color: white;
   padding: 10px 20px;
   text-decoration: none;
   border-radius: 4px;
-  transition: background-color 0.3s;
-}
-
-.btn-admin:hover {
-  background-color: #3F51B5;
 }
 
 /* Form Container */
 .appointment-form-container {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
+  display: flex;
   gap: 20px;
+  align-items: flex-start;
 }
 
-.form-card,
+.form-card {
+  flex: 1;
+  background: white;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
 .info-card {
+  width: 350px;
+  flex-shrink: 0;
   background: white;
   border-radius: 8px;
   padding: 30px;
@@ -52,29 +59,29 @@
 
 .form-card h2 {
   margin-top: 0;
-  color: #1A237E;
+  color: #1a237e;
   margin-bottom: 25px;
 }
 
 /* Success and Error Messages */
 .success-message {
-  background-color: #D4EDDA;
+  background-color: #d4edda;
   color: #155724;
   padding: 15px;
   border-radius: 4px;
   margin-bottom: 20px;
   font-weight: 600;
-  border-left: 4px solid #28A745;
+  border-left: 4px solid #28a745;
 }
 
 .error-message-box {
-  background-color: #F8D7DA;
-  color: #721C24;
+  background-color: #f8d7da;
+  color: #721c24;
   padding: 15px;
   border-radius: 4px;
   margin-bottom: 20px;
   font-weight: 600;
-  border-left: 4px solid #F44336;
+  border-left: 4px solid #f44336;
 }
 
 /* Form Styles */
@@ -89,6 +96,10 @@
   margin-bottom: 8px;
 }
 
+.form-group label::after {
+  content: " *";
+  color: #f44336;
+}
 .form-group input {
   width: 100%;
   padding: 12px;
@@ -101,15 +112,15 @@
 
 .form-group input:focus {
   outline: none;
-  border-color: #5C6BC0;
+  border-color: #5c6bc0;
 }
 
 .form-group input.error {
-  border-color: #F44336;
+  border-color: #f44336;
 }
 
 .error-text {
-  color: #F44336;
+  color: #f44336;
   font-size: 0.875rem;
   display: block;
   margin-top: 5px;
@@ -122,43 +133,38 @@
   margin-top: 5px;
 }
 
-/* Submit Button */
 .btn-submit {
-  width: 100%;
-  padding: 15px;
-  background-color: #5C6BC0;
+  width: auto;
+  padding: 15px 40px;
+  background-color: #5c6bc0;
   color: white;
   border: none;
   border-radius: 4px;
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s;
-}
-
-.btn-submit:hover {
-  background-color: #3F51B5;
+  display: block;
+  margin-left: auto;
+  margin-right: 0;
 }
 
 .btn-submit:active {
   transform: scale(0.98);
 }
 
-/* Info Card */
 .info-card {
-  background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
 }
 
 .info-card h3 {
   margin-top: 0;
   font-size: 1.5rem;
-  border-bottom: 2px solid #FFD600;
+  border-bottom: 2px solid #ffd600;
   padding-bottom: 10px;
   margin-bottom: 20px;
 }
 
-/* CRUD List */
 .crud-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -182,22 +188,21 @@
 }
 
 .crud-item.create strong {
-  color: #FFD600;
+  color: #ffd600;
 }
 
 .crud-item.read strong {
-  color: #64B5F6;
+  color: #64b5f6;
 }
 
 .crud-item.update strong {
-  color: #FFA726;
+  color: #ffa726;
 }
 
 .crud-item.delete strong {
-  color: #EF5350;
+  color: #ef5350;
 }
 
-/* Requirements Section */
 .requirements {
   background: rgba(255, 255, 255, 0.1);
   padding: 20px;
@@ -222,7 +227,6 @@
   font-size: 0.95rem;
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   .page-header {
     flex-direction: column;
@@ -231,10 +235,11 @@
   }
 
   .appointment-form-container {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 
   .info-card {
+    width: 100%;
     order: -1;
   }
 
